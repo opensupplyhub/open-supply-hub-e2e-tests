@@ -102,3 +102,5 @@ This project includes Docker configuration for easy setup and consistent testing
 4. **Access test reports:**
    - After tests complete, open your browser and go to: `http://localhost:9323`
    - Or open the HTML report directly: `open playwright-report/index.html`
+
+> **Reports are not published.** The suite no longer deploys its report to GitHub Pages. In CI, download the `playwright-report` artifact from the workflow run (kept for 7 days). CI runs don't record Playwright traces, because traces capture typed passwords; run the suite locally to get a trace. Test credentials come only from the GitHub environment secrets and variables (`test`, `staging`, `production`) or from your local `.env`. Never commit them.

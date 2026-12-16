@@ -35,8 +35,13 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('/')`. */
     // baseURL: 'http://127.0.0.1:3000',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "on-first-retry",
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer
+     * Traces record every typed value, including test passwords, so they are only
+     * collected locally. In CI the report is uploaded as a workflow artifact, which
+     * anyone with a GitHub account can download from this public repo; failures
+     * there are captured as screenshots instead (password fields render masked). */
+    trace: process.env.CI ? "off" : "on-first-retry",
+    screenshot: process.env.CI ? "only-on-failure" : "off",
 
     /* Timeout settings */
     navigationTimeout: 50000, // Timeout for navigation operations (50 seconds)
